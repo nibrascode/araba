@@ -490,7 +490,7 @@ private fun ProfileContent(
       SpecDivider()
       SpecRow(strings.regTransmission, strings.transmissionLabel(vehicle.transmission))
       SpecDivider()
-      SpecRow(strings.regEngineType, vehicle.engineType.ifBlank { strings.profileNotSpecified })
+      SpecRow(strings.regEngineType, strings.engineTypeLabel(vehicle.engineType).ifBlank { strings.profileNotSpecified })
       SpecDivider()
       val capText = vehicle.engineCapacityCc?.let {
         "${FormattingUtils.formatInt(it, preferences.numeralStyle)} ${strings.unitCc}"

@@ -26,7 +26,7 @@ object StringsAz : AppStrings {
   override val onboardingSelectNumerals = "Rəqəm Formatı"
   override val onboardingSelectCurrency = "Əsas Valyuta"
   override val onboardingGetStarted = "Qaraja Keç"
-  override val onboardingHeroContentDesc = "Axşam şəhər mənzərəsi və müasir avtomobil illüstrasiyası"
+  override val onboardingHeroContentDesc = "Gecə yolunda müasir avtomobil illüstrasiyası"
   override val countryGlobal = "Beynəlxalq (Ümumi)"
   override val countryAzerbaijan = "Azərbaycan"
   override val countryTurkey = "Türkiyə"

@@ -157,7 +157,12 @@ class VehicleRegistrationViewModel @Inject constructor(
     val specs = VehicleCatalog.resolveModelSpecs(manufacturer, model, modelYear) ?: return
     _uiState.update { state ->
       state.copy(
-        engineType = specs.engineSummary,
+        engineType = com.nibrascode.araba.data.catalog.EngineTypePresets.defaultFor(
+          manufacturer,
+          model,
+          state.engineType,
+          specs.fuelType,
+        ),
         engineCapacityCc = specs.engineCapacityCc?.toString() ?: "",
         fuelType = specs.fuelType,
         transmission = specs.transmission,
@@ -262,7 +267,7 @@ class VehicleRegistrationViewModel @Inject constructor(
         trim = state.trim.trim(),
         vin = state.vin.trim().uppercase(),
         registrationPlate = state.registrationPlate.trim().uppercase(),
-        engineType = state.engineType.trim(),
+        engineType = com.nibrascode.araba.data.catalog.EngineTypePresets.normalize(state.engineType) ?: state.engineType.trim(),
         engineCapacityCc = state.engineCapacityCc.toIntOrNull(),
         fuelType = state.fuelType,
         transmission = state.transmission,

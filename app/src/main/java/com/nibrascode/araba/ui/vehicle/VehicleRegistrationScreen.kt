@@ -221,9 +221,13 @@ fun VehicleRegistrationScreen(
               val modelProductionCountries = remember(uiState.manufacturer, uiState.model) {
                 com.nibrascode.araba.data.catalog.VehicleCatalog.assemblyCountriesFor(uiState.manufacturer, uiState.model)
               }
-              val orderedCountries = remember(modelProductionCountries) {
-                val all = com.nibrascode.araba.data.catalog.VehicleCatalog.ALL_ASSEMBLY_COUNTRIES
-                (modelProductionCountries + all.filterNot { it in modelProductionCountries }).distinct()
+              // Only the countries where this make/model is actually built (catalog data).
+              val productionCountryCodes = remember(uiState.manufacturer, uiState.model, uiState.assemblyCountry) {
+                com.nibrascode.araba.data.catalog.VehicleCatalog.productionCountryOptions(
+                  uiState.manufacturer,
+                  uiState.model,
+                  uiState.assemblyCountry,
+                )
               }
 
               val makeOptions = remember(catalogMakes, uiState.manufacturer) {
@@ -292,8 +296,15 @@ fun VehicleRegistrationScreen(
                           uiState.modelYear.toIntOrNull(),
                         )
                       }
-                      if (spec.defaultAssemblyCountries.size == 1) {
-                        viewModel.onAssemblyCountryChange(spec.defaultAssemblyCountries.first())
+                      val allowedCountries = if (currentModelValid) {
+                        com.nibrascode.araba.data.catalog.VehicleCatalog.assemblyCountriesFor(chosenMake, uiState.model)
+                      } else {
+                        spec.defaultAssemblyCountries
+                      }
+                      if (allowedCountries.size == 1) {
+                        viewModel.onAssemblyCountryChange(allowedCountries.first())
+                      } else if (uiState.assemblyCountry.isNotBlank() && uiState.assemblyCountry !in allowedCountries) {
+                        viewModel.onAssemblyCountryChange("")
                       }
                     }
                   },
@@ -370,16 +381,15 @@ fun VehicleRegistrationScreen(
                   } else {
                     strings.assemblyCountryLabel(uiState.assemblyCountry)
                   },
-                  options = orderedCountries.map { countryCode ->
-                    val isRecommended = countryCode in modelProductionCountries && uiState.manufacturer.isNotBlank()
+                  options = productionCountryCodes.map { countryCode ->
                     PickerOption(
                       value = countryCode,
                       label = strings.assemblyCountryLabel(countryCode),
-                      subtitle = if (isRecommended) strings.regAssemblyProductionBadge.replace("{c}", strings.assemblyCountryLabel(countryCode)) else null,
                     )
                   },
                   selectedValue = uiState.assemblyCountry,
-                  searchable = true,
+                  searchable = productionCountryCodes.size > 8,
+                  enabled = productionCountryCodes.isNotEmpty(),
                   onSelect = viewModel::onAssemblyCountryChange,
                   fieldTestTag = "reg_assembly_country_picker",
                   modifier = Modifier.weight(1f),
@@ -498,6 +508,19 @@ fun VehicleRegistrationScreen(
           SectionHeader(title = strings.regSectionPowertrain)
           CarCareSurfaceCard {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+              val engineOtherSentinel = "__engine_other__"
+              val engineModelVariants = remember(uiState.manufacturer, uiState.model) {
+                com.nibrascode.araba.data.catalog.EngineTypePresets.variantsFor(uiState.manufacturer, uiState.model)
+              }
+              var engineCustomMode by remember { mutableStateOf(false) }
+              val engineCurrent = uiState.engineType.trim()
+              val engineKnownValues = com.nibrascode.araba.data.catalog.EngineTypePresets.presets + engineModelVariants
+              // A saved value is mapped to a preset when it is a known/legacy spelling ("benzin", "Dizel" ...).
+              val engineSelectedValue = engineKnownValues.firstOrNull { it.equals(engineCurrent, ignoreCase = true) }
+                ?: com.nibrascode.araba.data.catalog.EngineTypePresets.normalize(engineCurrent)
+                ?: ""
+              val engineIsLegacy = engineCurrent.isNotEmpty() && engineSelectedValue.isEmpty()
+              val showCustomEngine = engineCustomMode || engineIsLegacy
               FormField(
                 value = uiState.currentOdometerKm,
                 onValueChange = viewModel::onOdometerChange,
@@ -514,11 +537,33 @@ fun VehicleRegistrationScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
               ) {
-                FormField(
-                  value = uiState.engineType,
-                  onValueChange = viewModel::onEngineTypeChange,
+                CompactOutlinedPickerField(
                   label = strings.regEngineType,
-                  testTag = "reg_engine_type",
+                  selectedValueText = when {
+                    showCustomEngine -> engineCurrent.ifBlank { strings.engineTypeOtherLabel() }
+                    engineCurrent.isBlank() -> strings.profileNotSpecified
+                    else -> strings.engineTypeLabel(engineCurrent)
+                  },
+                  options = buildList {
+                    engineModelVariants.forEach { variant ->
+                      add(PickerOption(variant, variant, subtitle = strings.engineTypeModelVariantLabel()))
+                    }
+                    com.nibrascode.araba.data.catalog.EngineTypePresets.presets
+                      .filterNot { preset -> engineModelVariants.any { it.equals(preset, ignoreCase = true) } }
+                      .forEach { preset -> add(PickerOption(preset, strings.engineTypeLabel(preset))) }
+                    add(PickerOption(engineOtherSentinel, strings.engineTypeOtherLabel()))
+                  },
+                  selectedValue = if (showCustomEngine) engineOtherSentinel else engineSelectedValue,
+                  onSelect = { chosen ->
+                    if (chosen == engineOtherSentinel) {
+                      engineCustomMode = true
+                      if (!engineIsLegacy) viewModel.onEngineTypeChange("")
+                    } else {
+                      engineCustomMode = false
+                      viewModel.onEngineTypeChange(chosen)
+                    }
+                  },
+                  fieldTestTag = "reg_engine_type",
                   modifier = Modifier.weight(1.25f),
                 )
                 FormField(
@@ -529,6 +574,14 @@ fun VehicleRegistrationScreen(
                   keyboardType = KeyboardType.Number,
                   testTag = "reg_engine_capacity",
                   modifier = Modifier.weight(1f),
+                )
+              }
+              if (showCustomEngine) {
+                FormField(
+                  value = uiState.engineType,
+                  onValueChange = viewModel::onEngineTypeChange,
+                  label = strings.regEngineType,
+                  testTag = "reg_engine_type_custom",
                 )
               }
               Row(

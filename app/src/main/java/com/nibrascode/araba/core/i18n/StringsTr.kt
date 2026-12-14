@@ -26,7 +26,7 @@ object StringsTr : AppStrings {
   override val onboardingSelectNumerals = "Rakam Biçimi"
   override val onboardingSelectCurrency = "Varsayılan Para Birimi"
   override val onboardingGetStarted = "Garaja Gir"
-  override val onboardingHeroContentDesc = "Akşam şehir silueti ve modern otomobil illüstrasyonu"
+  override val onboardingHeroContentDesc = "Gece yolunda modern otomobil illüstrasyonu"
   override val countryGlobal = "Uluslararası (Küresel)"
   override val countryAzerbaijan = "Azerbaycan"
   override val countryTurkey = "Türkiye"

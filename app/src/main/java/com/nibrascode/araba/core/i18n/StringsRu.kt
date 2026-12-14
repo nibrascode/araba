@@ -26,7 +26,7 @@ object StringsRu : AppStrings {
   override val onboardingSelectNumerals = "Формат цифр"
   override val onboardingSelectCurrency = "Валюта по умолчанию"
   override val onboardingGetStarted = "Перейти в гараж"
-  override val onboardingHeroContentDesc = "Иллюстрация современного автомобиля на фоне вечернего города"
+  override val onboardingHeroContentDesc = "Иллюстрация современного автомобиля на ночной дороге"
   override val countryGlobal = "Международный (Общий)"
   override val countryAzerbaijan = "Азербайджан"
   override val countryTurkey = "Турция"

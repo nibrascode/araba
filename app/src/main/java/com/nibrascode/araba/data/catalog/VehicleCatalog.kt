@@ -90,7 +90,7 @@ object VehicleCatalog {
         m("RAV4", 1996, 2026, listOf("Japan", "Canada", "USA", "Russia", "China"), FuelType.HYBRID),
         m("Land Cruiser", 1990, 2026, listOf("Japan")),
         m("Land Cruiser Prado", 1996, 2026, listOf("Japan")),
-        m("Hilux", 1990, 2026, listOf("Thailand", "Japan", "South Africa"), FuelType.DIESEL),
+        m("Hilux", 1990, 2026, listOf("Thailand", "South Africa"), FuelType.DIESEL),
         m("Yaris", 1999, 2026, listOf("France", "Japan", "Thailand", "Czechia")),
         m("Highlander", 2001, 2026, listOf("USA", "Japan", "China")),
         m("Prius", 2001, 2026, listOf("Japan"), FuelType.HYBRID),
@@ -713,6 +713,27 @@ object VehicleCatalog {
       return modelSpec.assemblyCountries
     }
     return findMakeSpec(make)?.defaultAssemblyCountries ?: ALL_ASSEMBLY_COUNTRIES
+  }
+
+  /**
+   * Countries offered in the "production / assembly country" picker: only where this make/model
+   * is built (catalog data). Falls back to the brand's production countries when the model is
+   * unknown, and to nothing until a make is chosen. A previously saved value that is no longer
+   * in the list is kept so editing an older vehicle never silently drops it.
+   */
+  fun productionCountryOptions(make: String, model: String, current: String = ""): List<String> {
+    if (make.isBlank()) return emptyList()
+    val base = if (model.isBlank()) {
+      findMakeSpec(make)?.defaultAssemblyCountries ?: ALL_ASSEMBLY_COUNTRIES
+    } else {
+      assemblyCountriesFor(make, model)
+    }
+    val saved = current.trim()
+    return if (saved.isNotEmpty() && base.none { it.equals(saved, ignoreCase = true) }) {
+      listOf(saved) + base
+    } else {
+      base
+    }.distinct()
   }
 
   fun typicalFuelFor(make: String, model: String): FuelType {

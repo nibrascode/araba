@@ -312,7 +312,7 @@ internal fun ActiveVehicleHeroCard(
         )
       }
       val engineBadgeText = buildString {
-        val label = vehicle.engineType.ifBlank { catalogSpecs?.engineSummary.orEmpty() }
+        val label = strings.engineTypeLabel(vehicle.engineType).ifBlank { catalogSpecs?.engineSummary.orEmpty() }
         append(label)
         val cc = vehicle.engineCapacityCc ?: catalogSpecs?.engineCapacityCc
         if (cc != null && cc > 0 && !label.contains("cc", ignoreCase = true)) {

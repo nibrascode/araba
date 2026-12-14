@@ -25,7 +25,7 @@ object StringsEn : AppStrings {
   override val onboardingSelectNumerals = "Numeral Format"
   override val onboardingSelectCurrency = "Default Currency"
   override val onboardingGetStarted = "Enter Garage"
-  override val onboardingHeroContentDesc = "Modern twilight city skyline and vehicle illustration"
+  override val onboardingHeroContentDesc = "Modern car on a night road illustration"
   override val countryGlobal = "International (Global)"
   override val countryAzerbaijan = "Azerbaijan"
   override val countryTurkey = "Turkey"

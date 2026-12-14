@@ -107,7 +107,7 @@ fun OnboardingScreen(
             .clip(MaterialTheme.shapes.large),
         ) {
           Image(
-            painter = painterResource(id = R.drawable.img_onboarding_saudi_1796334668269),
+            painter = painterResource(id = R.drawable.img_onboarding_hero_neutral),
             contentDescription = strings.onboardingHeroContentDesc,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,

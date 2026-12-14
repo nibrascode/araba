@@ -26,7 +26,7 @@ object StringsAr : AppStrings {
   override val onboardingSelectNumerals = "نظام الأرقام"
   override val onboardingSelectCurrency = "العملة الافتراضية"
   override val onboardingGetStarted = "الدخول إلى المرآب"
-  override val onboardingHeroContentDesc = "رسم توضيحي لسيارة حديثة أمام أفق مدينة مسائي"
+  override val onboardingHeroContentDesc = "رسم توضيحي لسيارة حديثة على طريق ليلي"
   override val countryGlobal = "دولي (عام)"
   override val countryAzerbaijan = "أذربيجان"
   override val countryTurkey = "تركيا"

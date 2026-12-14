@@ -1578,6 +1578,54 @@ interface AppStrings {
     else -> key
   }
 
+  /** Localized label for a stored engine type (preset keys or legacy text); unknown text is returned as-is. */
+  fun engineTypeLabel(stored: String): String {
+    val preset = com.nibrascode.araba.data.catalog.EngineTypePresets.normalize(stored) ?: return stored
+    val lang = when (originCountryJapan) {
+      "Yaponiya" -> 1
+      "Japonya" -> 2
+      "Япония" -> 3
+      "اليابان" -> 4
+      else -> 0
+    }
+    fun l(en: String, az: String, tr: String, ru: String, ar: String) = when (lang) {
+      1 -> az
+      2 -> tr
+      3 -> ru
+      4 -> ar
+      else -> en
+    }
+    return when (preset) {
+      com.nibrascode.araba.data.catalog.EngineTypePresets.PETROL -> l("Petrol", "Benzin", "Benzin", "Бензин", "بنزين")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.TURBO_PETROL -> l("Turbo petrol", "Turbo benzin", "Turbo benzin", "Бензин с турбо", "بنزين تيربو")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.DIESEL -> l("Diesel", "Dizel", "Dizel", "Дизель", "ديزل")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.HYBRID -> l("Hybrid", "Hibrid", "Hibrit", "Гибрид", "هجين")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.PLUG_IN_HYBRID -> l("Plug-in hybrid", "Plug-in hibrid", "Plug-in hibrit", "Подзаряжаемый гибрид", "هجين قابل للشحن")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.ELECTRIC -> l("Electric", "Elektrik", "Elektrikli", "Электрический", "كهربائي")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.PETROL_LPG -> l("Petrol + LPG", "Benzin + qaz (LPG)", "Benzin + LPG", "Бензин + газ (LPG)", "بنزين + غاز (LPG)")
+      com.nibrascode.araba.data.catalog.EngineTypePresets.PETROL_CNG -> l("Petrol + CNG", "Benzin + CNG", "Benzin + CNG", "Бензин + метан (CNG)", "بنزين + غاز طبيعي (CNG)")
+      else -> stored
+    }
+  }
+
+  /** "Other / type manually" entry of the engine type picker. */
+  fun engineTypeOtherLabel(): String = when (originCountryJapan) {
+    "Yaponiya" -> "Digər (əllə yaz)"
+    "Japonya" -> "Diğer (elle yaz)"
+    "Япония" -> "Другое (ввести вручную)"
+    "اليابان" -> "أخرى (إدخال يدوي)"
+    else -> "Other (type manually)"
+  }
+
+  /** Subtitle for engine variants that come from the catalog for the chosen model. */
+  fun engineTypeModelVariantLabel(): String = when (originCountryJapan) {
+    "Yaponiya" -> "Bu modelin mühərriki"
+    "Japonya" -> "Bu modelin motoru"
+    "Япония" -> "Двигатель этой модели"
+    "اليابان" -> "محرك هذا الطراز"
+    else -> "Engine of this model"
+  }
+
   fun assemblyCountryLabel(countryKey: String): String {
     val isAz = originCountryJapan == "Yaponiya"
     val isTr = originCountryJapan == "Japonya"
