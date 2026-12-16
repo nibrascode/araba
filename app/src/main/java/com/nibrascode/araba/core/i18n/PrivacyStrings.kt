@@ -2,8 +2,8 @@ package com.nibrascode.araba.core.i18n
 
 /**
  * Strings for privacy controls, data deletion, permission disclosures and
- * online-feature availability. Translated for the five core languages; every other
- * language falls back to English through [AppStrings.privacy].
+ * online-feature availability. Translated for every supported language: the five core
+ * languages live in this file, the others next to their strings in the "languages" package.
  */
 interface PrivacyStrings {
   val dataSectionTitle: String

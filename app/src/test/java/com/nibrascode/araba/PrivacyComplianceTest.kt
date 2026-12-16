@@ -3,9 +3,9 @@ package com.nibrascode.araba
 import com.nibrascode.araba.core.designsystem.PermissionPurpose
 import com.nibrascode.araba.core.designsystem.body
 import com.nibrascode.araba.core.designsystem.title
-import com.nibrascode.araba.core.i18n.GlobalLanguagePacks
 import com.nibrascode.araba.core.i18n.PrivacyStrings
 import com.nibrascode.araba.core.i18n.PrivacyStringsEn
+import com.nibrascode.araba.core.i18n.stringsForLanguage
 import com.nibrascode.araba.core.i18n.StringsAr
 import com.nibrascode.araba.core.i18n.StringsAz
 import com.nibrascode.araba.core.i18n.StringsEn
@@ -58,8 +58,15 @@ class PrivacyComplianceTest {
   }
 
   @Test
-  fun otherLanguagesFallBackToEnglishPrivacyStrings() {
-    val german = GlobalLanguagePacks.forLanguage(AppLanguage.GERMAN)
-    assertEquals(PrivacyStringsEn.deleteAccountBtn, german.privacy.deleteAccountBtn)
+  fun everyLanguageHasTranslatedPrivacyStrings() {
+    AppLanguage.entries.filter { it != AppLanguage.ENGLISH }.forEach { language ->
+      val lang = stringsForLanguage(language)
+      lang.privacy.allValues().forEach { assertTrue("blank privacy string in ${language.code}", it.isNotBlank()) }
+      assertNotEquals("${language.code} privacy falls back to English", PrivacyStringsEn.permLocationBody, lang.privacy.permLocationBody)
+      assertNotEquals("${language.code} privacy falls back to English", PrivacyStringsEn.deleteAccountBtn, lang.privacy.deleteAccountBtn)
+      assertNotEquals("${language.code} about text falls back to English", StringsEn.aboutPrivacyBody, lang.aboutPrivacyBody)
+      assertTrue("${language.code} privacy text must mention Firebase", lang.aboutPrivacyBody.contains("Firebase"))
+      assertTrue("${language.code} privacy text must mention Gemini", lang.aboutPrivacyBody.contains("Gemini"))
+    }
   }
 }
