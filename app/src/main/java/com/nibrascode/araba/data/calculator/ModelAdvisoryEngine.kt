@@ -11,6 +11,7 @@ import com.nibrascode.araba.core.model.ScheduleStatus
 import com.nibrascode.araba.core.model.TransmissionType
 import com.nibrascode.araba.core.model.Vehicle
 import com.nibrascode.araba.core.model.VehicleModelAdvisory
+import com.nibrascode.araba.data.catalog.ModelReliabilityAtlas
 import kotlin.math.roundToInt
 
 /**
@@ -70,6 +71,13 @@ object ModelAdvisoryEngine {
       lang = language,
     )
 
+    val (atlasIssues, atlasChecks) = ModelReliabilityAtlas.advisoryNotes(
+      make = vehicle.manufacturer,
+      model = vehicle.model,
+      year = year,
+      lang = language,
+    )
+
     if (language !in setOf(AppLanguage.AZERBAIJANI, AppLanguage.TURKISH, AppLanguage.RUSSIAN, AppLanguage.ARABIC, AppLanguage.ENGLISH)) {
       return LocalizedAdvisoryTranslator.buildLocalizedAdvisory(
         vehicle = vehicle,
@@ -79,8 +87,8 @@ object ModelAdvisoryEngine {
         overdueCount = overdueCount,
         repairCount = repairs.size,
         hasMaintHistory = maintenanceRecords.isNotEmpty(),
-        modelSpecificIssues = specificIssues,
-        modelSpecificChecks = specificChecks,
+        modelSpecificIssues = specificIssues + atlasIssues,
+        modelSpecificChecks = specificChecks + atlasChecks,
       )
     }
 
@@ -90,6 +98,10 @@ object ModelAdvisoryEngine {
     // 1. Deep Model- & Engine-Specific Risks and Checks
     commonIssues += specificIssues
     attentionPoints += specificChecks
+
+    // 1b. Reliability atlas: generation years to avoid / recommended years and risky units
+    atlasIssues.forEach { if (it !in commonIssues) commonIssues += it }
+    atlasChecks.forEach { if (it !in attentionPoints) attentionPoints += it }
 
     // 2. Make-Family Baseline Weak Points (if slot remains or no exact override)
     if (commonIssues.size < 3) {

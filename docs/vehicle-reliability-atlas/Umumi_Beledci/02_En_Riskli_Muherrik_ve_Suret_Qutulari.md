@@ -1,0 +1,36 @@
+# Müasir Avtomobil Tarixinin Ən Riskli Mühərrik və Sürət Qutuları
+
+| Marka | Mühərrik / Sürət Qutusu Kodu | İllər | Risk | Əsas Xroniki Problem | Həll Yolu və Alternativ |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **BMW** | `N63 4.4 V8 Bi-Turbo` | 2008–2013 | Kritik | Klapan salniklərinin yanması, litrlərlə yağ yemə, zəncir uzanması, forsunka/turbo | Yalnız N63TU (2014+) seçin, soyuq termostat (90°C) qoyun, yağı 5 min km-də dəyişin. |
+| **BMW** | `N20 / N26 2.0T` | 2011–02/2015 | Yüksək | QRM və yağ nasosu zəncirinin plastik yönəldicilərinin 90–130 min km-də qırılması | 100 min km-də 2015+ reviziyalı zəncir + yağ nasosu zəncir dəstini dəyişin. |
+| **BMW** | `N47 2.0D Dizel` | 2007–2011 | Yüksək | Mühərrik arxasındakı QRM zəncirinin uzanması və qırılması | 120–150 min km-də zəncir dəstini yeniləyin, yağı 8 min km-də dəyişin. |
+| **Mercedes-Benz** | `M271 Evo 1.8T CGI` | 2009–2014 | Yüksək | QRM zənciri və faza ulduzlarının 90–120 min km-də yeyilməsi, benzinin yağa qarışması | Soyuqda şaqqıltı olan kimi zəncir + 2 ulduzu orijinal dəyişin, yağı 7 min km-də yeniləyin. |
+| **Mercedes-Benz** | `M274 2.0T` | 2014–2017 | Yüksək | 1-ci silindr porşeninin çatlaması, porşen barmağı səsi, faza ulduzu şaqqıltısı | Yalnız AI-95/98 benzin, yağı 7 min km-də dəyişin, alarkən mütləq endoskopiya edin. |
+| **Mercedes-Benz** | `M278 4.7 V8 Bi-Turbo` | 2011–2016 | Kritik | Alusil silindr divarlarında cızıqlar (zadir), yağ yemə | Endoskopiya olmadan almayın; soyutma sistemini ideal saxlayın, yağı 6 min km-də dəyişin. |
+| **Audi / VW / Škoda** | `EA888 Gen 2 (1.8/2.0 TSI)` | 2008–2012 | Kritik | Porşen yağ halqalarının tıxanması (1L/1000km yağ yemə), zəncir gərgisinin atması | Yalnız porşen qrupu yenilənmiş nümunə alın və ya 2013+ Gen 3 seçin. |
+| **VW / Audi / Škoda** | `DQ200 DSG7 (Quru Mufta)` | 2008–2013 | Yüksək | Tıxacda muftanın titrəməsi, mexatronik hidroblok çatlaması (60–100 min km) | 2014+ reviziyalı versiya seçin, tıxacda S/M rejimində sürün, yağı 60 min km-də dəyişin. |
+| **VW / Audi** | `1.4 TSI Twincharger (CAVD)` | 2009–2013 | Kritik | Detonasiya səbəbindən porşen arakəsmələrinin qırılması | Uzaq durun; əvəzinə EA211 1.4 TSI (2013+ kəmərli) seçin. |
+| **Opel / Chevrolet** | `GM 6T30 / 6T40 6AT` | 2009–2014 | Yüksək | Dalğalı yayın qırılması, qızma və hidro-blok nasazlığı (90–130 min km) | Əlavə yağ radiatoru quraşdırın, yağı hər 35–40 min km-də dəyişin. |
+| **Opel** | `A20DTH 2.0 CDTi` | 2009–2015 | Yüksək | Yağ qəbuledici rezin halqanın sərtləşib yağ təzyiqini salması və şatun vurması | Hər 100 min km-də karteri açıb həmin kiçik rezin halqanı dəyişin! |
+| **Toyota / Lexus** | `V35A-FTS 3.4 Twin-Turbo V6` | 2022–2024 | Yüksək | İstehsal metal yonqarlarına görə əsas yastıqların (main bearing) sıradan çıxması | VIN-i rəsmi geri çağırış (24V-381 / 25V-767) bazasında yoxlayın — pulsuz mühərrik dəyişimi. |
+| **Toyota** | `2AZ-FE 2.4L` | 2007–2009 | Orta | Porşen yağ halqalarının yapışması səbəbindən yağ yemə | 2010+ 2AR-FE (2.5L) seçin və ya yenilənmiş porşen qoyulmuş maşın alın. |
+| **Honda** | `L15B7 / L15BE 1.5T` | 2016–2022 | Orta | Soyuqda yağa benzin qarışması (oil dilution), 120 min km+ qalovka araqatının yanması | Yağı 5–6 min km-də dəyişin, AI-95 tökün; mümkün olduqda 2.0L atmosferik və ya Hybrid seçin. |
+| **Nissan / Infiniti** | `Jatco CVT (JF015E / JF016E / JF017E)` | 2013–2018 | Kritik | Yağ təzyiq klapanı ilişməsi, kəmər/konus yeyilməsi, 80–130 min km-də tam sıradan çıxma | Yağı (NS-3) + 2 filtri hər 30–40 min km-də dəyişin, əlavə CVT radiatoru quraşdırın. |
+| **Nissan** | `KR15DDT 1.5 VC-Turbo` | 2022–2024 | Yüksək | Dəyişən sıxılma mexanizmi (L-link) yastıqlarının sıradan çıxması | 2021-ci ilin 2.5L atmosferik versiyasına üstünlük verin. |
+| **Mazda** | `2.2 SkyActiv-D (SH-VPTS)` | 2013–2018 | Kritik | Eksentrik valın yeyilməsi, metal yonqarının vakuum nasosuna/turboya getməsi | Qəti uzaq durun; yalnız 2.0L/2.5L SkyActiv-G benzin seçin. |
+| **Hyundai / Kia** | `Theta II 2.4 GDI (G4KJ) & 2.0T (G4KH)` | 2011–2019 | Kritik | Şatun yastıqlarının (vkladış) dönməsi, mühərrikin qəfil vurması və yanğın riski | Uzaq durun; sahibsəniz yağı 5 min km-də dəyişin, 100 min km-də yastıqları yoxlatdırın. |
+| **Hyundai / Kia** | `Nu 2.0L (G4NA) & Theta 2.0L (G4KD)` | 2010–2019 | Yüksək | Soyutma çatışmazlığı və dağılan katalizator səbəbindən silindr cızıqları (zadir) | 80 min km-də katalizatoru yoxlatdırın, yağı 6–7 min km-də dəyişin, endoskopiya edin. |
+| **Ford** | `PowerShift DPS6 (Quru Robot)` | 2011–2018 | Kritik | Mufta titrəməsi, çəngəl ilişməsi, TCM elektron blokunun yanması | Qəti almayın; mexanika və ya klassik 6F35 avtomat seçin. |
+| **Ford** | `1.5 / 1.6 / 2.0 EcoBoost` | 2013–2019 | Kritik | Silindrlərarası kanal qüsuru səbəbindən silindrə antifriz sızması (coolant intrusion) | Fusion/Escape-də 2.5L atmosferik və ya 2.0L/2.5L Hybrid seçin. |
+| **Ford** | `1.0 EcoBoost (Yağlı Kəmər)` | 2013–2019 | Yüksək | Yağ içində işləyən QRM kəmərinin ovulub yağ qəbuledicisini tutması | Kəməri 80 min km-də dəyişin, yalnız Ford 5W-20 (WSS-M2C948-B) yağı tökün. |
+| **Ford** | `10R80 10-Pilləli Avtomat` | 2018–2022 | Orta | CDF barabanının yeyilməsi, sərt keçidlər və gecikmə | Təmir zamanı 2023+ yenilənmiş CDF barabanı qoyun, yağı 50–60 min km-də dəyişin. |
+| **GM / Cadillac / Chevy** | `6.2L L87 & 5.3L AFM/DFM V8` | 2015–2024 | Yüksək | Silindr söndürmə hidrokompensatorlarının kilidlənməsi, 2021–2024 L87 yastıq riski | AFM/DFM ləğvi (delete), yağı 5–6 min km-də dəyişmək, rəsmi geri çağırış yoxlanışı. |
+| **Jeep / Ram** | `3.0 EcoDiesel (VM Motori)` | 2014–2019 | Kritik | Dirsəkli valın qırılması, yastıqların dönməsi, EGR soyuducu yanğını | Uzaq durun; 3.6L Pentastar və ya 5.7L HEMI seçin. |
+| **Land Rover / Jaguar** | `2.0D Ingenium (AJ200D / 204DTD)` | 2015–2022 | Kritik | Dizelin yağa qarışması, QRM zəncirinin 60–110 min km-də uzanması/qırılması | Yağı 8–10 min km-də dəyişin, soyuqda cingilti eşidən kimi zəncir dəstini yeniləyin. |
+| **Land Rover** | `3.0 TDV6 / SDV6 (Lion)` | 2010–2019 | Kritik | Əsas yastıqların dönməsi və dirsəkli valın qəfil qırılması | 4.4 SDV8 dizel və ya 2020+ 3.0 I6 benzin (P400) seçin. |
+| **Peugeot / Citroën / Opel** | `1.2 PureTech (EB2 Yağlı Kəmər)` | 2014–2022 | Kritik | Yağ içindəki QRM kəmərinin ovulması, yağ nasosu və əyləc vakuumunun tutulması | Kəməri 60 min km-də dəyişin, hər yağ dəyişimində kəmər enini yoxlayın, 2023+ zəncirli seçin. |
+| **Peugeot / Citroën / Ford** | `1.5 BlueHDi (DV5)` | 2018–2022 | Yüksək | Eksentrik valları arasındakı 7 mm-lik zəncirin 100–130 min km-də qırılması | Yenilənmiş 8 mm zəncir və eksentrik qapağı dəstinə keçid edin. |
+| **Renault / Nissan** | `1.2 TCe (H5Ft / HRA2DDT)` | 2012–2018 | Kritik | Kütləvi yağ yemə, klapanların yanması, QRM zəncirinin uzanması | Uzaq durun; 1.5 dCi (K9K) və ya 1.3 TCe (H5Ht) seçin. |
+| **Tesla** | `Model S/X LDU Arxa Motor` | 2012–2020 | Yüksək | Rotor soyutma salnikindən antifrizin inverterə sızması | 'Coolant delete' modifikasiyası etdirin — motoru ömürlük qoruyur. |
+| **Chery** | `Wanliyang CVT18 / CVT25` | 2019–2022 | Orta | Aqressiv sürüşdə qızma və 80–120 min km-də kəmər/konus aşınması | 1.6T + 7DCT versiya seçin; CVT varsa yağı 40 min km-də dəyişin. |

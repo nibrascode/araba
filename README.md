@@ -18,6 +18,7 @@ Package: `com.nibrascode.araba` · Languages: Azerbaijani, English, Arabic (RTL)
 | Fines & claims | Traffic fines and insurance claims tracking |
 | Health & forecast | Unified health score, seasonal readiness, ownership cost forecast, resale passport PDF |
 | Inspection | Pre-purchase inspection checklist with weighted red flags and PDF report |
+| Reliability atlas | 98 make/model/generation groups (1996–2026): years to avoid, recommended years, risky engines/gearboxes, weak points, fixes and pre-purchase checks — surfaced in model advisories and inspection items ([source docs](docs/vehicle-reliability-atlas/)) |
 | Diagnostics | OBD-II over Bluetooth Classic/BLE (ELM327), DTC catalog, live telemetry, engine-sound analysis (on-device FFT) |
 | Trips & parking | GPS trip recorder, business/personal trips, parking spot + meter timer, car mode HUD |
 | Safety | Roadside SOS, incident log, warning-light visual atlas |
