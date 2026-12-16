@@ -1,5 +1,7 @@
 package com.nibrascode.araba
 
+import com.nibrascode.araba.core.i18n.AppStrings
+import com.nibrascode.araba.core.i18n.StringsEn
 import com.nibrascode.araba.core.i18n.stringsForLanguage
 import com.nibrascode.araba.core.model.AppLanguage
 import com.nibrascode.araba.core.model.LiveTripState
@@ -37,6 +39,57 @@ class LanguageCompletenessAndObdRobustnessUnitTest {
     assertFalse(stringsForLanguage(AppLanguage.UKRAINIAN).tireRotationPlannerTitle == stringsForLanguage(AppLanguage.ENGLISH).tireRotationPlannerTitle)
     assertFalse(stringsForLanguage(AppLanguage.JAPANESE).obdTitle == stringsForLanguage(AppLanguage.ENGLISH).obdTitle)
     assertFalse(stringsForLanguage(AppLanguage.AZERBAIJANI).carModeRpmLabel == stringsForLanguage(AppLanguage.ENGLISH).carModeRpmLabel)
+  }
+
+  private fun AppStrings.stringValues(): Map<String, String> =
+    AppStrings::class.java.methods
+      .filter { it.name.startsWith("get") && it.parameterCount == 0 && it.returnType == String::class.java }
+      .associate { it.name to (it.invoke(this) as String) }
+
+  private val placeholder = Regex("\\{[a-z]+\\}")
+
+  private fun placeholders(text: String) = placeholder.findAll(text).map { it.value }.sorted().toList()
+
+  private val coreLanguages = setOf(
+    AppLanguage.ENGLISH, AppLanguage.AZERBAIJANI, AppLanguage.TURKISH, AppLanguage.RUSSIAN, AppLanguage.ARABIC,
+  )
+
+  @Test
+  fun everyLanguageTranslatesEveryKeyWithoutEnglishFallback() {
+    val english = StringsEn.stringValues()
+    assertTrue("expected the full key set, got ${english.size}", english.size >= 1000)
+    AppLanguage.entries.filter { it != AppLanguage.ENGLISH }.forEach { language ->
+      val strings = stringsForLanguage(language)
+      assertFalse("${language.code} falls back to the English object", strings === StringsEn)
+      val values = strings.stringValues()
+      english.forEach { (key, englishValue) ->
+        val value = values.getValue(key)
+        assertTrue("${language.code}.$key is blank", value.isNotBlank())
+        assertEquals("${language.code}.$key placeholders", placeholders(englishValue), placeholders(value))
+      }
+      // Brand names, acronyms and cognates may legitimately match English, but not whole screens.
+      val identical = english.count { (key, englishValue) ->
+        values.getValue(key) == englishValue && englishValue.count { it.isLetter() } >= 4
+      }
+      assertTrue("${language.code}: $identical strings are still English", identical <= english.size / 10)
+    }
+  }
+
+  @Test
+  fun everyNonCoreLanguageTranslatesEngineTypesAndCountries() {
+    val expectedKeys = setOf("Petrol", "Diesel", "Electric", "Other (type manually)", "Engine of this model", "Netherlands")
+    val referenceKeys = stringsForLanguage(AppLanguage.GERMAN).extraLabels.keys
+    assertTrue(referenceKeys.containsAll(expectedKeys))
+    AppLanguage.entries.filter { it !in coreLanguages }.forEach { language ->
+      val strings = stringsForLanguage(language)
+      assertEquals("${language.code} extra label keys", referenceKeys, strings.extraLabels.keys)
+      strings.extraLabels.forEach { (key, value) -> assertTrue("${language.code} '$key' blank", value.isNotBlank()) }
+      assertEquals(strings.extraLabels.getValue("Other (type manually)"), strings.engineTypeOtherLabel())
+      assertEquals(strings.extraLabels.getValue("Netherlands"), strings.assemblyCountryLabel("netherlands"))
+    }
+    // Core languages keep their inline translations.
+    assertEquals("Digər (əllə yaz)", stringsForLanguage(AppLanguage.AZERBAIJANI).engineTypeOtherLabel())
+    assertEquals("Other (type manually)", StringsEn.engineTypeOtherLabel())
   }
 
   @Test

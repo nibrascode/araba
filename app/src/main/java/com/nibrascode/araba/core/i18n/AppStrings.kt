@@ -1,6 +1,77 @@
 package com.nibrascode.araba.core.i18n
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.nibrascode.araba.core.i18n.languages.StringsAf
+import com.nibrascode.araba.core.i18n.languages.StringsAm
+import com.nibrascode.araba.core.i18n.languages.StringsBe
+import com.nibrascode.araba.core.i18n.languages.StringsBg
+import com.nibrascode.araba.core.i18n.languages.StringsBn
+import com.nibrascode.araba.core.i18n.languages.StringsBs
+import com.nibrascode.araba.core.i18n.languages.StringsCa
+import com.nibrascode.araba.core.i18n.languages.StringsCs
+import com.nibrascode.araba.core.i18n.languages.StringsDa
+import com.nibrascode.araba.core.i18n.languages.StringsDe
+import com.nibrascode.araba.core.i18n.languages.StringsEl
+import com.nibrascode.araba.core.i18n.languages.StringsEs
+import com.nibrascode.araba.core.i18n.languages.StringsEt
+import com.nibrascode.araba.core.i18n.languages.StringsEu
+import com.nibrascode.araba.core.i18n.languages.StringsFa
+import com.nibrascode.araba.core.i18n.languages.StringsFi
+import com.nibrascode.araba.core.i18n.languages.StringsFil
+import com.nibrascode.araba.core.i18n.languages.StringsFr
+import com.nibrascode.araba.core.i18n.languages.StringsGa
+import com.nibrascode.araba.core.i18n.languages.StringsGl
+import com.nibrascode.araba.core.i18n.languages.StringsGu
+import com.nibrascode.araba.core.i18n.languages.StringsHa
+import com.nibrascode.araba.core.i18n.languages.StringsHe
+import com.nibrascode.araba.core.i18n.languages.StringsHi
+import com.nibrascode.araba.core.i18n.languages.StringsHr
+import com.nibrascode.araba.core.i18n.languages.StringsHu
+import com.nibrascode.araba.core.i18n.languages.StringsId
+import com.nibrascode.araba.core.i18n.languages.StringsIs
+import com.nibrascode.araba.core.i18n.languages.StringsIt
+import com.nibrascode.araba.core.i18n.languages.StringsJa
+import com.nibrascode.araba.core.i18n.languages.StringsKa
+import com.nibrascode.araba.core.i18n.languages.StringsKk
+import com.nibrascode.araba.core.i18n.languages.StringsKm
+import com.nibrascode.araba.core.i18n.languages.StringsKo
+import com.nibrascode.araba.core.i18n.languages.StringsKu
+import com.nibrascode.araba.core.i18n.languages.StringsKy
+import com.nibrascode.araba.core.i18n.languages.StringsLt
+import com.nibrascode.araba.core.i18n.languages.StringsLv
+import com.nibrascode.araba.core.i18n.languages.StringsMk
+import com.nibrascode.araba.core.i18n.languages.StringsMn
+import com.nibrascode.araba.core.i18n.languages.StringsMr
+import com.nibrascode.araba.core.i18n.languages.StringsMs
+import com.nibrascode.araba.core.i18n.languages.StringsMy
+import com.nibrascode.araba.core.i18n.languages.StringsNe
+import com.nibrascode.araba.core.i18n.languages.StringsNl
+import com.nibrascode.araba.core.i18n.languages.StringsNo
+import com.nibrascode.araba.core.i18n.languages.StringsPa
+import com.nibrascode.araba.core.i18n.languages.StringsPl
+import com.nibrascode.araba.core.i18n.languages.StringsPs
+import com.nibrascode.araba.core.i18n.languages.StringsPt
+import com.nibrascode.araba.core.i18n.languages.StringsRo
+import com.nibrascode.araba.core.i18n.languages.StringsSi
+import com.nibrascode.araba.core.i18n.languages.StringsSk
+import com.nibrascode.araba.core.i18n.languages.StringsSl
+import com.nibrascode.araba.core.i18n.languages.StringsSq
+import com.nibrascode.araba.core.i18n.languages.StringsSr
+import com.nibrascode.araba.core.i18n.languages.StringsSv
+import com.nibrascode.araba.core.i18n.languages.StringsSw
+import com.nibrascode.araba.core.i18n.languages.StringsTa
+import com.nibrascode.araba.core.i18n.languages.StringsTe
+import com.nibrascode.araba.core.i18n.languages.StringsTg
+import com.nibrascode.araba.core.i18n.languages.StringsTh
+import com.nibrascode.araba.core.i18n.languages.StringsTk
+import com.nibrascode.araba.core.i18n.languages.StringsTt
+import com.nibrascode.araba.core.i18n.languages.StringsUk
+import com.nibrascode.araba.core.i18n.languages.StringsUr
+import com.nibrascode.araba.core.i18n.languages.StringsUz
+import com.nibrascode.araba.core.i18n.languages.StringsVi
+import com.nibrascode.araba.core.i18n.languages.StringsYo
+import com.nibrascode.araba.core.i18n.languages.StringsZh
+import com.nibrascode.araba.core.i18n.languages.StringsZhTw
 import com.nibrascode.araba.core.model.AppLanguage
 import com.nibrascode.araba.core.model.BudgetAlertStatus
 import com.nibrascode.araba.core.model.BudgetPeriod
@@ -36,6 +107,12 @@ interface AppStrings {
   val appName: String
   /** Privacy, data deletion and permission disclosure strings. */
   val privacy: PrivacyStrings get() = PrivacyStringsEn
+  /**
+   * Translations for labels that are not backed by their own property (engine type presets,
+   * extra assembly countries, engine picker hints), keyed by the English text. The five core
+   * languages keep their inline translations below; every other language fills this map.
+   */
+  val extraLabels: Map<String, String> get() = emptyMap()
   val unitKm: String
   val unitMi: String
   val unitCc: String
@@ -1588,7 +1665,7 @@ interface AppStrings {
       "اليابان" -> 4
       else -> 0
     }
-    fun l(en: String, az: String, tr: String, ru: String, ar: String) = when (lang) {
+    fun l(en: String, az: String, tr: String, ru: String, ar: String) = extraLabels[en] ?: when (lang) {
       1 -> az
       2 -> tr
       3 -> ru
@@ -1609,7 +1686,7 @@ interface AppStrings {
   }
 
   /** "Other / type manually" entry of the engine type picker. */
-  fun engineTypeOtherLabel(): String = when (originCountryJapan) {
+  fun engineTypeOtherLabel(): String = extraLabels["Other (type manually)"] ?: when (originCountryJapan) {
     "Yaponiya" -> "Digər (əllə yaz)"
     "Japonya" -> "Diğer (elle yaz)"
     "Япония" -> "Другое (ввести вручную)"
@@ -1618,7 +1695,7 @@ interface AppStrings {
   }
 
   /** Subtitle for engine variants that come from the catalog for the chosen model. */
-  fun engineTypeModelVariantLabel(): String = when (originCountryJapan) {
+  fun engineTypeModelVariantLabel(): String = extraLabels["Engine of this model"] ?: when (originCountryJapan) {
     "Yaponiya" -> "Bu modelin mühərriki"
     "Japonya" -> "Bu modelin motoru"
     "Япония" -> "Двигатель этой модели"
@@ -1631,7 +1708,7 @@ interface AppStrings {
     val isTr = originCountryJapan == "Japonya"
     val isRu = originCountryJapan == "Япония"
     val isAr = originCountryJapan == "اليابان"
-    fun localized(en: String, az: String, tr: String, ru: String, ar: String): String = when {
+    fun localized(en: String, az: String, tr: String, ru: String, ar: String): String = extraLabels[en] ?: when {
       isAz -> az
       isTr -> tr
       isRu -> ru
@@ -1686,7 +1763,77 @@ fun stringsForLanguage(language: AppLanguage): AppStrings = when (language) {
   AppLanguage.AZERBAIJANI -> StringsAz
   AppLanguage.TURKISH -> StringsTr
   AppLanguage.RUSSIAN -> StringsRu
-  else -> GlobalLanguagePacks.forLanguage(language)
+  AppLanguage.GERMAN -> StringsDe
+  AppLanguage.FRENCH -> StringsFr
+  AppLanguage.SPANISH -> StringsEs
+  AppLanguage.ITALIAN -> StringsIt
+  AppLanguage.PORTUGUESE -> StringsPt
+  AppLanguage.CHINESE -> StringsZh
+  AppLanguage.JAPANESE -> StringsJa
+  AppLanguage.KOREAN -> StringsKo
+  AppLanguage.PERSIAN -> StringsFa
+  AppLanguage.HINDI -> StringsHi
+  AppLanguage.UKRAINIAN -> StringsUk
+  AppLanguage.POLISH -> StringsPl
+  AppLanguage.DUTCH -> StringsNl
+  AppLanguage.SWEDISH -> StringsSv
+  AppLanguage.NORWEGIAN -> StringsNo
+  AppLanguage.DANISH -> StringsDa
+  AppLanguage.FINNISH -> StringsFi
+  AppLanguage.CZECH -> StringsCs
+  AppLanguage.SLOVAK -> StringsSk
+  AppLanguage.ROMANIAN -> StringsRo
+  AppLanguage.HUNGARIAN -> StringsHu
+  AppLanguage.GREEK -> StringsEl
+  AppLanguage.BULGARIAN -> StringsBg
+  AppLanguage.CROATIAN -> StringsHr
+  AppLanguage.SERBIAN -> StringsSr
+  AppLanguage.UZBEK -> StringsUz
+  AppLanguage.KAZAKH -> StringsKk
+  AppLanguage.GEORGIAN -> StringsKa
+  AppLanguage.KYRGYZ -> StringsKy
+  AppLanguage.TURKMEN -> StringsTk
+  AppLanguage.INDONESIAN -> StringsId
+  AppLanguage.MALAY -> StringsMs
+  AppLanguage.VIETNAMESE -> StringsVi
+  AppLanguage.THAI -> StringsTh
+  AppLanguage.HEBREW -> StringsHe
+  AppLanguage.URDU -> StringsUr
+  AppLanguage.BENGALI -> StringsBn
+  AppLanguage.SWAHILI -> StringsSw
+  AppLanguage.CHINESE_TRADITIONAL -> StringsZhTw
+  AppLanguage.BELARUSIAN -> StringsBe
+  AppLanguage.TAJIK -> StringsTg
+  AppLanguage.TATAR -> StringsTt
+  AppLanguage.ESTONIAN -> StringsEt
+  AppLanguage.LATVIAN -> StringsLv
+  AppLanguage.LITHUANIAN -> StringsLt
+  AppLanguage.SLOVENIAN -> StringsSl
+  AppLanguage.BOSNIAN -> StringsBs
+  AppLanguage.ALBANIAN -> StringsSq
+  AppLanguage.MACEDONIAN -> StringsMk
+  AppLanguage.MONGOLIAN -> StringsMn
+  AppLanguage.CATALAN -> StringsCa
+  AppLanguage.GALICIAN -> StringsGl
+  AppLanguage.BASQUE -> StringsEu
+  AppLanguage.IRISH -> StringsGa
+  AppLanguage.ICELANDIC -> StringsIs
+  AppLanguage.KURDISH -> StringsKu
+  AppLanguage.PASHTO -> StringsPs
+  AppLanguage.TAMIL -> StringsTa
+  AppLanguage.TELUGU -> StringsTe
+  AppLanguage.MARATHI -> StringsMr
+  AppLanguage.GUJARATI -> StringsGu
+  AppLanguage.PUNJABI -> StringsPa
+  AppLanguage.NEPALI -> StringsNe
+  AppLanguage.SINHALA -> StringsSi
+  AppLanguage.FILIPINO -> StringsFil
+  AppLanguage.KHMER -> StringsKm
+  AppLanguage.BURMESE -> StringsMy
+  AppLanguage.AMHARIC -> StringsAm
+  AppLanguage.HAUSA -> StringsHa
+  AppLanguage.YORUBA -> StringsYo
+  AppLanguage.AFRIKAANS -> StringsAf
 }
 
 val LocalAppStrings = staticCompositionLocalOf<AppStrings> { StringsEn }

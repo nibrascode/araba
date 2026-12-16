@@ -2,8 +2,8 @@
 
 **Nibras Araba** is a local-first Android app for car owners by **Nibras Code** — garage,
 maintenance, fuel, expenses, documents, diagnostics and the whole ownership lifecycle in one place.
-Package: `com.nibrascode.araba` · Languages: Azerbaijani, English, Arabic (RTL), Russian, Turkish
-(+ 30 more with English fallback for advanced screens).
+Package: `com.nibrascode.araba` · Languages: 76, every screen fully translated — Azerbaijani, English,
+Arabic (RTL), Russian, Turkish + 71 more (incl. Persian, Hebrew, Urdu and Pashto in RTL).
 
 ## Features
 
