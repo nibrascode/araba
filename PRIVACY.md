@@ -2,6 +2,8 @@
 
 _Effective date: 9 December 2026_
 
+Published at: <https://m.nibrascode.com/araba/> (English; other languages via the language menu).
+
 Nibras Araba ("the app", package `com.nibrascode.araba`) is published by **Nibras Code**.
 This policy explains what the app stores, what leaves your device and why, and how to delete it.
 

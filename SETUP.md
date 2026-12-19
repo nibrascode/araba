@@ -72,7 +72,7 @@ Without signing settings the release bundle is produced unsigned.
 
 ## 7. Play Console checklist (owner)
 
-- Privacy policy URL: host `PRIVACY.md` (e.g. GitHub Pages or nibrascode site) and enter it in Play Console › App content.
+- Privacy policy URL: `https://m.nibrascode.com/araba/` (hosted on the NibrasCode privacy site; source text in `PRIVACY.md`). Enter it in Play Console › App content and in AppGallery Connect.
 - Data safety form: see the table in `PRIVACY.md` (account info, app activity/records, photos, approximate/precise location used only on-device unless synced, no data sharing for ads).
 - Account deletion URL: Play requires a web link too — point it at the "Deletion" section of the hosted privacy policy (email request) and mention the in-app path *Settings › About & Privacy › Your data*.
 - Permissions declarations: foreground location only, no background location; Bluetooth `neverForLocation`.

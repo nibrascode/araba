@@ -53,7 +53,8 @@ Gemini model ids are configurable in `gradle.properties` (`araba.ai.primaryModel
 
 ## Privacy
 
-See **[PRIVACY.md](PRIVACY.md)**. In-app: Settings › About & Privacy shows what is stored and sent,
+See **[PRIVACY.md](PRIVACY.md)**. Public policy page: <https://m.nibrascode.com/araba/>
+(use this URL in Play Console / AppGallery Connect). In-app: Settings › About & Privacy shows what is stored and sent,
 and lets the user delete local data or their cloud account. Every runtime permission is preceded by
 an in-app explanation.
 
