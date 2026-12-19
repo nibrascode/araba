@@ -2,7 +2,7 @@
   "entities": {
     "UserSyncProfile": {
       "title": "UserSyncProfile",
-      "description": "Cloud sync metadata for an authenticated user's Nibras Araba backup.",
+      "description": "Cloud sync metadata for an authenticated user's MyCar Garage backup.",
       "type": "object",
       "properties": {
         "userId": {
@@ -314,7 +314,7 @@
       "schema": {
         "$ref": "#/entities/UserSyncProfile"
       },
-      "description": "Authenticated user's Nibras Araba cloud sync profile and summary metadata."
+      "description": "Authenticated user's MyCar Garage cloud sync profile and summary metadata."
     },
     "/users/{userId}/synced_vehicles/{vehicleSyncId}": {
       "schema": {

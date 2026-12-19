@@ -1,7 +1,7 @@
 package com.nibrascode.araba.core.i18n
 
 object StringsAr : AppStrings {
-  override val appName = "Nibras Araba"
+  override val appName = "MyCar Garage"
   override val privacy: PrivacyStrings = PrivacyStringsAr
   override val unitKm = "كم"
   override val unitMi = "ميل"
@@ -177,13 +177,13 @@ object StringsAr : AppStrings {
   override val aboutTitle = "حول التطبيق والخصوصية"
   override val aboutVersionLabel = "إصدار التطبيق"
   override val aboutArchitectureTitle = "معمارية محلية أولاً"
-  override val aboutArchitectureDesc = "يحفظ Nibras Araba مرآبك وسجلاتك ومستنداتك وصورك في التخزين الخاص بالتطبيق على هذا الجهاز ويعمل دون اتصال بالكامل. الميزات عبر الإنترنت — تسجيل الدخول عبر Google والمزامنة السحابية والمرائب المشتركة والمساعد الذكي — اختيارية ولا تعمل إلا عند استخدامك لها."
+  override val aboutArchitectureDesc = "يحفظ MyCar Garage مرآبك وسجلاتك ومستنداتك وصورك في التخزين الخاص بالتطبيق على هذا الجهاز ويعمل دون اتصال بالكامل. الميزات عبر الإنترنت — تسجيل الدخول عبر Google والمزامنة السحابية والمرائب المشتركة والمساعد الذكي — اختيارية ولا تعمل إلا عند استخدامك لها."
   override val aboutPrivacyTitle = "سياسة الخصوصية وملكية البيانات"
   override val aboutPrivacyBody = "على هذا الجهاز: المركبات وسجلات الصيانة والوقود والمصاريف والرحلات والتذكيرات وأماكن الوقوف والصور؛ وتُشفَّر مستندات الخزنة بمفتاح Android Keystore. يُرسل إلى Google/Firebase فقط عندما تختار ذلك: اسمك وبريدك ومعرّف المستخدم في Google عند تسجيل الدخول؛ نسخة من مركباتك وسجلاتك عند استخدام المزامنة السحابية؛ اسم المرآب وأسماء الأعضاء والإدخالات المشتركة في المرآب المشترك؛ سؤالك وبيانات المركبة المتعلقة به وأي صورة ترفقها عند استخدام ميزات الذكاء الاصطناعي (تعالجها Google Gemini عبر Firebase AI Logic). لا إعلانات ولا بيع للبيانات ولا تتبّع عبر التطبيقات. يمكنك حذف البيانات المحلية أو حسابك السحابي من الأسفل في أي وقت."
   override val aboutPermissionsTitle = "الإفصاح عن الأذونات"
   override val aboutPermissionsBody = "الموقع: تسجيل الرحلات ومكان الوقوف ووضع القيادة — أثناء الاستخدام فقط ولا يُستخدم في الخلفية أبداً. الميكروفون: فحص صوت المحرك والأوامر الصوتية — أثناء التسجيل فقط؛ يُحلَّل صوت المحرك على الجهاز ولا يُحفظ. البلوتوث: محوّل OBD-II وتذكير الاتصال بالسيارة. الإشعارات: تذكيرات الصيانة والمستندات والوقوف. تُختار الصور عبر منتقي الصور في Android أو تطبيق الكاميرا، والملفات عبر منتقي الملفات في النظام. جميع الأذونات اختيارية — إذا رفضت تبقى الميزة المعنية متوقفة فقط."
   override val aboutAnalyticsTitle = "التحليلات"
-  override val aboutAnalyticsDesc = "لا يحتوي Nibras Araba على أي حزمة تحليلات أو إعلانات. يحفظ هذا المفتاح تفضيلك فقط لتشخيص مجهول محتمل مستقبلاً؛ لا يُجمع أي شيء حالياً."
+  override val aboutAnalyticsDesc = "لا يحتوي MyCar Garage على أي حزمة تحليلات أو إعلانات. يحفظ هذا المفتاح تفضيلك فقط لتشخيص مجهول محتمل مستقبلاً؛ لا يُجمع أي شيء حالياً."
   override val aboutAnalyticsConsentLabel = "السماح بالتشخيص المجهول الاختياري"
   override val commonDate = "التاريخ"
   override val commonCost = "التكلفة"
@@ -433,7 +433,7 @@ object StringsAr : AppStrings {
   override val obdBtUnsupportedMsg = "هذا الجهاز لا يدعم Bluetooth."
   override val obdNoDevicesMsg = "لم يتم العثور على أجهزة. قم بإقران ELM327 من الإعدادات أو اضغط بحث."
   override val obdGuideTitle = "دليل توافق المحولات"
-  override val obdGuideBody = "يتصل Nibras Araba بمحولات ELM327 v1.5/v2.1 الحقيقية عبر Bluetooth. لا يتم تلفيق أي قراءة غير مدعومة."
+  override val obdGuideBody = "يتصل MyCar Garage بمحولات ELM327 v1.5/v2.1 الحقيقية عبر Bluetooth. لا يتم تلفيق أي قراءة غير مدعومة."
   override val obdRpmLabel = "دورات المحرك"
   override val obdSpeedLabel = "السرعة"
   override val obdCoolantLabel = "حرارة سائل التبريد"
@@ -572,7 +572,7 @@ object StringsAr : AppStrings {
   override val widgetTitle = "أداة الشاشة الرئيسية"
   override val widgetPinBtn = "إضافة الأداة للشاشة الرئيسية"
   override val widgetPinSuccess = "تم إرسال طلب إضافة الأداة للشاشة الرئيسية."
-  override val widgetPinUnsupported = "أضف أداة Nibras Araba من قائمة الأدوات في الشاشة الرئيسية لجهازك."
+  override val widgetPinUnsupported = "أضف أداة MyCar Garage من قائمة الأدوات في الشاشة الرئيسية لجهازك."
   override val parkingTitle = "محدد موقع الركن الذكي"
   override val parkingSubtitle = "حفظ موقع GPS ورقم الطابق والصورة ومؤقت العداد"
   override val parkingSaveSpotBtn = "حفظ موقع الوقوف"

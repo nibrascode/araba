@@ -1,7 +1,7 @@
 package com.nibrascode.araba.core.i18n
 
 object StringsAz : AppStrings {
-  override val appName = "Nibras Araba"
+  override val appName = "MyCar Garage"
   override val privacy: PrivacyStrings = PrivacyStringsAz
   override val unitKm = "km"
   override val unitMi = "mil"
@@ -177,13 +177,13 @@ object StringsAz : AppStrings {
   override val aboutTitle = "Haqqında və Məxfilik"
   override val aboutVersionLabel = "Tətbiq Versiyası"
   override val aboutArchitectureTitle = "Əvvəlcə cihazda işləyən memarlıq"
-  override val aboutArchitectureDesc = "Nibras Araba qarajınızı, jurnallarınızı, sənədlərinizi və şəkillərinizi bu cihazdakı qapalı tətbiq yaddaşında saxlayır və tam oflayn işləyir. Onlayn funksiyalar — Google ilə giriş, bulud sinxronizasiyası, ortaq qaraj və AI köməkçi — istəyə bağlıdır və yalnız onlardan istifadə etdikdə işləyir."
+  override val aboutArchitectureDesc = "MyCar Garage qarajınızı, jurnallarınızı, sənədlərinizi və şəkillərinizi bu cihazdakı qapalı tətbiq yaddaşında saxlayır və tam oflayn işləyir. Onlayn funksiyalar — Google ilə giriş, bulud sinxronizasiyası, ortaq qaraj və AI köməkçi — istəyə bağlıdır və yalnız onlardan istifadə etdikdə işləyir."
   override val aboutPrivacyTitle = "Məxfilik və Məlumat Sahiblik Hüququ"
   override val aboutPrivacyBody = "Bu cihazda: avtomobillər, texniki xidmət, yanacaq, xərc və səfər qeydləri, xatırlatmalar, parkinq yerləri və şəkillər; seyfdəki sənədlər Android Keystore açarı ilə şifrələnir. Yalnız siz seçdikdə Google/Firebase-ə göndərilir: daxil olanda Google adınız, e-poçtunuz və istifadəçi ID-niz; bulud sinxronizasiyasında avtomobil və qeydlərinizin nüsxəsi; ortaq qarajda qarajın adı, üzvlərin adları və paylaşılan qeydlər; AI funksiyalarında sualınız, əlaqəli avtomobil məlumatları və əlavə etdiyiniz şəkil (Firebase AI Logic vasitəsilə Google Gemini emal edir). Reklam yoxdur, məlumat satılmır, tətbiqlərarası izləmə yoxdur. Yerli məlumatları və ya bulud hesabınızı aşağıdan istənilən vaxt silə bilərsiniz."
   override val aboutPermissionsTitle = "İcazə Açıqlaması"
   override val aboutPermissionsBody = "Məkan: səfər yazmaq, parkinq yeri və avtomobil rejimi üçün — yalnız istifadə zamanı, arxa fonda heç vaxt. Mikrofon: mühərrik səsi yoxlaması və səsli əmrlər üçün — yalnız yazı zamanı; mühərrik səsi cihazda təhlil olunur və saxlanmır. Bluetooth: OBD-II adapteri və avtomobilə qoşulma xatırlatması. Bildirişlər: texniki xidmət, sənəd və parkinq xatırlatmaları. Şəkillər Android şəkil seçicisi və ya kamera tətbiqi ilə, fayllar isə sistem fayl seçicisi ilə alınır. Bütün icazələr istəyə bağlıdır — imtina etsəniz, müvafiq funksiya sadəcə söndürülü qalır."
   override val aboutAnalyticsTitle = "Analitika"
-  override val aboutAnalyticsDesc = "Nibras Araba-da heç bir analitika və ya reklam SDK-sı yoxdur. Bu düymə yalnız gələcəkdə mümkün anonim diaqnostika üçün seçiminizi saxlayır; hazırda heç nə toplanmır."
+  override val aboutAnalyticsDesc = "MyCar Garage-də heç bir analitika və ya reklam SDK-sı yoxdur. Bu düymə yalnız gələcəkdə mümkün anonim diaqnostika üçün seçiminizi saxlayır; hazırda heç nə toplanmır."
   override val aboutAnalyticsConsentLabel = "İstəyə bağlı anonim diaqnostikaya icazə ver"
   override val commonDate = "Tarix"
   override val commonCost = "Məbləğ"
@@ -433,7 +433,7 @@ object StringsAz : AppStrings {
   override val obdBtUnsupportedMsg = "Bu cihazda Bluetooth dəstəklənmir."
   override val obdNoDevicesMsg = "Adapter tapılmadı. ELM327 cihazını Bluetooth ayarlarında qoşun və ya Axtar düyməsini sıxın."
   override val obdGuideTitle = "Adapter Uyğunluq Bələdçisi"
-  override val obdGuideBody = "Nibras Araba real ELM327 v1.5/v2.1 Bluetooth Classic SPP və BLE OBD-II adapterlərinə qoşulur. Dəstəklənməyən PID-lər uydurulmur."
+  override val obdGuideBody = "MyCar Garage real ELM327 v1.5/v2.1 Bluetooth Classic SPP və BLE OBD-II adapterlərinə qoşulur. Dəstəklənməyən PID-lər uydurulmur."
   override val obdRpmLabel = "Mühərrik Dövriyyəsi"
   override val obdSpeedLabel = "Avtomobil Sürəti"
   override val obdCoolantLabel = "Soyutma Temperaturu"
@@ -572,7 +572,7 @@ object StringsAz : AppStrings {
   override val widgetTitle = "Ana Ekran Vidjeti"
   override val widgetPinBtn = "Ana Ekrana Vidjet Əlavə Et"
   override val widgetPinSuccess = "Vidjet əlavə etmə sorğusu göndərildi."
-  override val widgetPinUnsupported = "Cihazın ana ekran vidjetləri bölməsindən Nibras Araba-nı seçin."
+  override val widgetPinUnsupported = "Cihazın ana ekran vidjetləri bölməsindən MyCar Garage-ni seçin."
   override val parkingTitle = "Ağıllı Park Yeri Yaddaşı"
   override val parkingSubtitle = "GPS koordinatı, mərtəbə qeydi, foto və park taymeri"
   override val parkingSaveSpotBtn = "Park Yerini Saxla"
