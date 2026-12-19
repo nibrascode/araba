@@ -1,10 +1,10 @@
-# Nibras Araba — store listing (Google Play & Huawei AppGallery)
+# MyCar Garage — store listing (Google Play & Huawei AppGallery)
 
 Use the same name and icon in both consoles as on the device (see AI-START-HERE rules).
 
 | Field | Value |
 |-------|-------|
-| App name (all languages) | `Nibras Araba` (12 characters, launcher label `@string/app_name`) |
+| App name (all languages) | `MyCar Garage` (12 characters, launcher label `@string/app_name`) |
 | Package | `com.nibrascode.araba` |
 | Version | `versionName 1.0.0`, `versionCode 1000000` |
 | Icon | `store/icon-512.png` (512×512 PNG, same artwork as the launcher icon); Huawei AppGallery also `store/icon-216.png` (216×216 PNG) |
@@ -25,7 +25,7 @@ Use the same name and icon in both consoles as on the device (see AI-START-HERE 
 
 ## Full description — English
 
-Nibras Araba keeps everything about your car in one place. Works offline, no ads.
+MyCar Garage keeps everything about your car in one place. Works offline, no ads.
 
 - Garage for multiple vehicles with a global make/model/year catalog and model-specific specs and advice.
 - Maintenance schedules by km and time, service history and reminders; model-specific oil and attention catalog.
@@ -46,7 +46,7 @@ Privacy: your vehicle records are stored locally on your device. You can delete 
 
 ## Tam təsvir — Azərbaycanca
 
-Nibras Araba avtomobilinizlə bağlı hər şeyi bir yerdə saxlayır. Oflayn işləyir, reklam yoxdur.
+MyCar Garage avtomobilinizlə bağlı hər şeyi bir yerdə saxlayır. Oflayn işləyir, reklam yoxdur.
 
 - Bir neçə avtomobil üçün qaraj: qlobal marka/model/il kataloqu, modelə görə texniki məlumat və tövsiyələr.
 - Km və vaxta görə texniki xidmət cədvəli, servis tarixçəsi və xatırlatmalar; modelə görə yağ və diqqət kataloqu.
@@ -67,7 +67,7 @@ Məxfilik: avtomobil qeydləriniz cihazınızda lokal saxlanılır. Lokal məlum
 
 ## Tam açıklama — Türkçe
 
-Nibras Araba aracınızla ilgili her şeyi tek bir yerde tutar. Çevrimdışı çalışır, reklam yoktur.
+MyCar Garage aracınızla ilgili her şeyi tek bir yerde tutar. Çevrimdışı çalışır, reklam yoktur.
 
 - Birden fazla araç için garaj: küresel marka/model/yıl kataloğu, modele özel teknik bilgiler ve öneriler.
 - Km ve zamana göre bakım planı, servis geçmişi ve hatırlatmalar; modele özel yağ ve dikkat edilecekler kataloğu.
@@ -88,7 +88,7 @@ Gizlilik: araç kayıtlarınız cihazınızda yerel olarak saklanır. Yerel veri
 
 ## Полное описание — Русский
 
-Nibras Araba хранит всё об автомобиле в одном месте. Работает офлайн, без рекламы.
+MyCar Garage хранит всё об автомобиле в одном месте. Работает офлайн, без рекламы.
 
 - Гараж для нескольких автомобилей: глобальный каталог марок, моделей и годов выпуска, характеристики и советы по модели.
 - График обслуживания по пробегу и времени, история сервиса и напоминания; каталог масел и важных моментов по модели.
@@ -109,7 +109,7 @@ Nibras Araba хранит всё об автомобиле в одном мес�
 
 ## الوصف الكامل — العربية
 
-يجمع Nibras Araba كل ما يخص سيارتك في مكان واحد. يعمل دون اتصال بالإنترنت، وبدون إعلانات.
+يجمع MyCar Garage كل ما يخص سيارتك في مكان واحد. يعمل دون اتصال بالإنترنت، وبدون إعلانات.
 
 - مرآب لعدة سيارات مع كتالوج عالمي للماركات والموديلات والسنوات، ومواصفات ونصائح حسب الموديل.
 - جدول صيانة حسب الكيلومترات والوقت، وسجل الخدمة والتذكيرات؛ وكتالوج الزيوت والنقاط التي يجب الانتباه إليها حسب الموديل.

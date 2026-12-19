@@ -14,9 +14,9 @@ import org.robolectric.annotation.Config
 class AppIdentityRobolectricTest {
 
   @Test
-  fun `app is branded Nibras Araba under the Nibras Code package`() {
+  fun `app is branded MyCar Garage under the Nibras Code package`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
-    assertEquals("Nibras Araba", context.getString(R.string.app_name))
+    assertEquals("MyCar Garage", context.getString(R.string.app_name))
     assertEquals("com.nibrascode.araba", BuildConfig.APPLICATION_ID)
     assertTrue(BuildConfig.VERSION_CODE >= 1_000_000)
   }

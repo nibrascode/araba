@@ -1,7 +1,7 @@
 package com.nibrascode.araba.core.i18n
 
 object StringsRu : AppStrings {
-  override val appName = "Nibras Araba"
+  override val appName = "MyCar Garage"
   override val privacy: PrivacyStrings = PrivacyStringsRu
   override val unitKm = "км"
   override val unitMi = "миль"
@@ -177,13 +177,13 @@ object StringsRu : AppStrings {
   override val aboutTitle = "О приложении и конфиденциальность"
   override val aboutVersionLabel = "Версия приложения"
   override val aboutArchitectureTitle = "Локальная архитектура"
-  override val aboutArchitectureDesc = "Nibras Araba хранит гараж, журналы, документы и фото в закрытом хранилище приложения на этом устройстве и полностью работает офлайн. Онлайн-функции — вход через Google, облачная синхронизация, общие гаражи и ИИ-ассистент — необязательны и работают только когда вы ими пользуетесь."
+  override val aboutArchitectureDesc = "MyCar Garage хранит гараж, журналы, документы и фото в закрытом хранилище приложения на этом устройстве и полностью работает офлайн. Онлайн-функции — вход через Google, облачная синхронизация, общие гаражи и ИИ-ассистент — необязательны и работают только когда вы ими пользуетесь."
   override val aboutPrivacyTitle = "Политика конфиденциальности"
   override val aboutPrivacyBody = "На устройстве: автомобили, записи ТО, топлива, расходов и поездок, напоминания, места парковки и фото; документы в сейфе шифруются ключом Android Keystore. В Google/Firebase передаётся только по вашему выбору: имя, e-mail и ID Google при входе; копия автомобилей и записей при облачной синхронизации; название гаража, имена участников и общие записи в общем гараже; ваш вопрос, связанные данные автомобиля и прикреплённое фото при использовании ИИ (обрабатывается Google Gemini через Firebase AI Logic). Без рекламы, без продажи данных, без отслеживания между приложениями. Ниже вы можете в любой момент удалить локальные данные или облачный аккаунт."
   override val aboutPermissionsTitle = "Раскрытие разрешений"
   override val aboutPermissionsBody = "Местоположение: запись поездок, место парковки и режим «В машине» — только во время использования, никогда в фоне. Микрофон: проверка звука двигателя и голосовые команды — только во время записи; звук анализируется на устройстве и не сохраняется. Bluetooth: адаптер OBD-II и напоминание при подключении к автомобилю. Уведомления: напоминания о ТО, документах и парковке. Фото выбираются через системный выбор фото или камеру, файлы — через системный выбор файлов. Все разрешения необязательны — при отказе соответствующая функция просто остаётся выключенной."
   override val aboutAnalyticsTitle = "Аналитика"
-  override val aboutAnalyticsDesc = "В Nibras Araba нет SDK аналитики и рекламы. Этот переключатель лишь сохраняет ваше согласие на возможную анонимную диагностику в будущем; сейчас ничего не собирается."
+  override val aboutAnalyticsDesc = "В MyCar Garage нет SDK аналитики и рекламы. Этот переключатель лишь сохраняет ваше согласие на возможную анонимную диагностику в будущем; сейчас ничего не собирается."
   override val aboutAnalyticsConsentLabel = "Разрешить необязательную анонимную диагностику"
   override val commonDate = "Дата"
   override val commonCost = "Стоимость"
@@ -433,7 +433,7 @@ object StringsRu : AppStrings {
   override val obdBtUnsupportedMsg = "Bluetooth не поддерживается на этом устройстве."
   override val obdNoDevicesMsg = "Адаптеры не найдены. Выполните сопряжение ELM327 или нажмите Поиск."
   override val obdGuideTitle = "Совместимость адаптеров"
-  override val obdGuideBody = "Nibras Araba подключается к реальным адаптерам ELM327 v1.5/v2.1 Bluetooth Classic SPP и BLE. Неподдерживаемые PID не имитируются."
+  override val obdGuideBody = "MyCar Garage подключается к реальным адаптерам ELM327 v1.5/v2.1 Bluetooth Classic SPP и BLE. Неподдерживаемые PID не имитируются."
   override val obdRpmLabel = "Обороты (RPM)"
   override val obdSpeedLabel = "Скорость"
   override val obdCoolantLabel = "Темп. ОЖ"
@@ -572,7 +572,7 @@ object StringsRu : AppStrings {
   override val widgetTitle = "Виджет главного экрана"
   override val widgetPinBtn = "Добавить виджет на экран"
   override val widgetPinSuccess = "Запрос на добавление виджета отправлен."
-  override val widgetPinUnsupported = "Добавьте виджет Nibras Araba через меню виджетов главного экрана."
+  override val widgetPinUnsupported = "Добавьте виджет MyCar Garage через меню виджетов главного экрана."
   override val parkingTitle = "Умный поиск парковки"
   override val parkingSubtitle = "GPS-точка, этаж/сектор, фото и таймер паркомата"
   override val parkingSaveSpotBtn = "Сохранить место"

@@ -1,4 +1,4 @@
-# Nibras Araba - R8 / ProGuard rules for release builds.
+# MyCar Garage - R8 / ProGuard rules for release builds.
 # Most libraries (Room, Hilt, WorkManager, Firebase, ML Kit, Compose, Coil, kotlinx.serialization)
 # ship their own consumer rules. The rules below cover app-specific reflection.
 
