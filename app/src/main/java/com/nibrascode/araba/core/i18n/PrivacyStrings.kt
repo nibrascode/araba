@@ -43,7 +43,7 @@ interface PrivacyStrings {
   val notifChannelDesc: String
 }
 
-const val PRIVACY_POLICY_URL = "https://github.com/nibrascode/araba/blob/main/PRIVACY.md"
+const val PRIVACY_POLICY_URL = "https://m.nibrascode.com/araba/"
 
 object PrivacyStringsEn : PrivacyStrings {
   override val dataSectionTitle = "Your data"

@@ -32,10 +32,22 @@ MODEL_KEY_OVERRIDES = {
     92: ["cooper", "hatch", "xf", "fpace"],
     94: ["t2", "traveller", "dashing", "x70", "c5", "omodac5"],
     95: ["001", "x", "l7", "l9"],
+    98: ["sunny", "versa", "almera"],
+    99: ["fortuner"],
+    100: ["landcruiser300", "lc300", "prado250", "j300", "j250"],
+    101: ["creta", "ix25", "venue", "bayon"],
+    102: ["seltos", "stonic", "pegas"],
+    103: ["mg5", "mgzs", "mghs", "mggt", "zs", "hs", "gt"],
+    104: ["l200", "triton", "asx", "eclipsecross"],
+    105: ["territory", "broncosport", "maverick"],
+    106: ["gs3", "emzoom", "gs4", "gs8", "empow"],
+    107: ["clio", "captur", "koleos"],
 }
 MAKE_KEY_EXTRA = {
     54: ["ram"],
     94: ["chery"],
+    103: ["mg", "saic"],
+    106: ["gac", "trumpchi"],
 }
 
 
@@ -133,7 +145,7 @@ def entry(i, r):
 
 def main():
     rows = list(csv.DictReader(open(CSV_PATH, encoding="utf-8-sig")))
-    parts = [(1, 0, 33), (2, 33, 66), (3, 66, len(rows))]
+    parts = [(1, 0, 36), (2, 36, 72), (3, 72, len(rows))]
     for n, a, b in parts:
         entries = "\n".join(entry(i, rows[i]) for i in range(a, b))
         src = f"""package com.nibrascode.araba.data.catalog

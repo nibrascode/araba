@@ -29,6 +29,7 @@ class UserPreferencesRepository @Inject constructor(
   @ApplicationContext private val context: Context,
 ) {
   private object Keys {
+    val PRIVACY_CONSENT_ACCEPTED = booleanPreferencesKey("privacy_consent_accepted")
     val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
     val LANGUAGE = stringPreferencesKey("language")
     val COUNTRY_REGION = stringPreferencesKey("country_region")
@@ -63,6 +64,7 @@ class UserPreferencesRepository @Inject constructor(
       prefs[Keys.NUMERAL_STYLE] ?: localeDefaults.numeralStyle.key,
     )
     UserPreferences(
+      privacyConsentAccepted = prefs[Keys.PRIVACY_CONSENT_ACCEPTED] ?: false,
       onboardingCompleted = prefs[Keys.ONBOARDING_COMPLETED] ?: false,
       language = detectedLanguage,
       countryRegion = detectedCountry,
@@ -79,6 +81,10 @@ class UserPreferencesRepository @Inject constructor(
       btCarDeviceName = prefs[Keys.BT_CAR_NAME] ?: "",
       dashboardQuickActionsCsv = prefs[Keys.DASHBOARD_QUICK_ACTIONS] ?: "",
     )
+  }
+
+  suspend fun setPrivacyConsentAccepted(accepted: Boolean) {
+    context.carCareDataStore.edit { it[Keys.PRIVACY_CONSENT_ACCEPTED] = accepted }
   }
 
   suspend fun setOnboardingCompleted(completed: Boolean) {

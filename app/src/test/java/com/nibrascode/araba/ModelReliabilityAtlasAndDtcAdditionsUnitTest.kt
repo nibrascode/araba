@@ -40,7 +40,7 @@ class ModelReliabilityAtlasAndDtcAdditionsUnitTest {
   @Test
   fun atlas_containsAllGenerationGroupsWithValidData() {
     val entries = ModelReliabilityAtlas.entries
-    assertEquals(98, entries.size)
+    assertEquals(108, entries.size)
     entries.forEach { e ->
       assertTrue(e.make, e.makeKeys.isNotEmpty() && e.modelKeys.isNotEmpty())
       assertTrue(e.model, e.years.first in 1990..2026 && e.years.last in e.years.first..2026)
@@ -48,6 +48,26 @@ class ModelReliabilityAtlasAndDtcAdditionsUnitTest {
       assertTrue(e.model, e.riskyUnits.isNotBlank() && e.buyingChecks.isNotBlank())
     }
     assertTrue(entries.any { it.risk == AtlasRiskLevel.CRITICAL })
+  }
+
+  @Test
+  fun atlas_newRegionalAndGlobalModels_andSearch() {
+    assertTrue(ModelReliabilityAtlas.find("Nissan", "Sunny", 2018).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Toyota", "Fortuner", 2021).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Toyota", "Land Cruiser 300", 2023).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Hyundai", "Creta", 2020).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Kia", "Seltos", 2023).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("MG", "MG 5", 2023).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Mitsubishi", "L200", 2019).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Ford", "Territory", 2024).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("GAC", "GS8", 2023).isNotEmpty())
+    assertTrue(ModelReliabilityAtlas.find("Renault", "Clio", 2021).isNotEmpty())
+
+    val sunnySearch = ModelReliabilityAtlas.search("Sunny 2015")
+    assertTrue(sunnySearch.any { it.make == "Nissan" && it.model.contains("Sunny") })
+    assertEquals(2015, ModelReliabilityAtlas.extractYearFromQuery("Sunny 2015"))
+    assertEquals(6, ModelReliabilityAtlas.regions.size)
+    assertEquals("https://m.nibrascode.com/araba/", com.nibrascode.araba.core.i18n.PRIVACY_POLICY_URL)
   }
 
   @Test

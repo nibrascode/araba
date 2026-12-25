@@ -126,6 +126,95 @@ object ModelReliabilityAtlas {
       .sortedBy { it.years.last - it.years.first }
   }
 
+  val regions: List<String> by lazy { entries.map { it.region }.distinct() }
+
+  private val QUERY_YEAR_REGEX = Regex("\\b(199\\d|20[0-2]\\d)\\b")
+
+  fun extractYearFromQuery(query: String): Int? =
+    QUERY_YEAR_REGEX.find(query)?.groupValues?.get(1)?.toIntOrNull()
+
+  fun regionLabel(region: String, lang: AppLanguage): String = when (lang) {
+    AppLanguage.AZERBAIJANI -> region
+    AppLanguage.TURKISH -> when (region) {
+      "Alman Markaları" -> "Alman Markaları"
+      "Yapon Markaları" -> "Japon Markaları"
+      "Koreya Markaları" -> "Kore Markaları"
+      "Amerika Markaları" -> "Amerikan Markaları"
+      "Avropa Markaları" -> "Avrupa Markaları"
+      "Çin və MDB Markaları" -> "Çin ve BDT Markaları"
+      else -> region
+    }
+    AppLanguage.RUSSIAN -> when (region) {
+      "Alman Markaları" -> "Немецкие"
+      "Yapon Markaları" -> "Японские"
+      "Koreya Markaları" -> "Корейские"
+      "Amerika Markaları" -> "Американские"
+      "Avropa Markaları" -> "Европейские"
+      "Çin və MDB Markaları" -> "Китай и СНГ"
+      else -> region
+    }
+    AppLanguage.ARABIC -> when (region) {
+      "Alman Markaları" -> "ألمانية"
+      "Yapon Markaları" -> "يابانية"
+      "Koreya Markaları" -> "كورية"
+      "Amerika Markaları" -> "أمريكية"
+      "Avropa Markaları" -> "أوروبية"
+      "Çin və MDB Markaları" -> "صينية ورابطة الدول"
+      else -> region
+    }
+    else -> when (region) {
+      "Alman Markaları" -> "German"
+      "Yapon Markaları" -> "Japanese"
+      "Koreya Markaları" -> "Korean"
+      "Amerika Markaları" -> "American"
+      "Avropa Markaları" -> "European"
+      "Çin və MDB Markaları" -> "Chinese & CIS"
+      else -> region
+    }
+  }
+
+  /**
+   * Filters the reliability atlas by free-text query (make, model, generation, engine/gearbox codes,
+   * or a 4-digit year), optional region, and optional risk level.
+   */
+  fun search(
+    query: String = "",
+    region: String? = null,
+    risk: AtlasRiskLevel? = null,
+  ): List<ModelReliabilityAtlasEntry> {
+    val trimmed = query.trim()
+    val yearFilter = extractYearFromQuery(trimmed)
+    val tokens = trimmed
+      .replace(QUERY_YEAR_REGEX, " ")
+      .lowercase()
+      .split(Regex("\\s+"))
+      .filter { it.isNotBlank() }
+
+    return entries.filter { e ->
+      val regionOk = region == null || e.region == region
+      val riskOk = risk == null || e.risk == risk
+      val yearOk = yearFilter == null || yearFilter in e.years
+      val textOk = if (tokens.isEmpty()) {
+        true
+      } else {
+        val haystack = listOf(
+          e.make,
+          e.model,
+          e.generation,
+          e.region,
+          e.drivetrain,
+          e.engineLayout,
+          e.riskyUnits,
+          e.weakPoints,
+          e.makeKeys.joinToString(" "),
+          e.modelKeys.joinToString(" "),
+        ).joinToString(" ").lowercase()
+        tokens.all { token -> haystack.contains(token) }
+      }
+      regionOk && riskOk && yearOk && textOk
+    }
+  }
+
   fun yearVerdict(entry: ModelReliabilityAtlasEntry, year: Int): AtlasYearVerdict = when {
     entry.avoidYearRanges.any { year in it } -> AtlasYearVerdict.AVOID
     entry.recommendedYearRanges.any { year in it } -> AtlasYearVerdict.RECOMMENDED
@@ -151,7 +240,7 @@ object ModelReliabilityAtlas {
       .ifBlank { "—" }
   }
 
-  private fun riskLabel(risk: AtlasRiskLevel, lang: AppLanguage): String = when (lang) {
+  fun riskLabel(risk: AtlasRiskLevel, lang: AppLanguage): String = when (lang) {
     AppLanguage.AZERBAIJANI -> when (risk) {
       AtlasRiskLevel.LOW -> "aşağı"
       AtlasRiskLevel.MODERATE -> "orta"

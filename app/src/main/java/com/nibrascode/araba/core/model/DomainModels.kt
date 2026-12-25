@@ -233,6 +233,7 @@ data class Vehicle(
 }
 
 data class UserPreferences(
+  val privacyConsentAccepted: Boolean = false,
   val onboardingCompleted: Boolean = false,
   val language: AppLanguage = AppLanguage.ENGLISH,
   val countryRegion: CountryRegion = CountryRegion.GLOBAL,

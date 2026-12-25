@@ -585,7 +585,7 @@ object AutoCareOilAndAttentionCatalog {
         en = "75W-90 GL-5 (diffs), BMW DTF-1 (VTG), OEM Haldex & EV drive-unit fluid",
       ),
       whyItMatters = note(
-        az = "Elektromobillərdə yüksək ani tork reduktor dişlilərində metal tozcuqları yaradır; Haldex toru tutulanda arxa təkərlər qoşulmur və nasos yanır.",
+        az = "Elektromobillərdə yüksək ani tork reduktor dişlilərində metal tozcuqları əmələ gətirir; Haldex toru tutulanda arxa təkərlər qoşulmur və nasos yanır.",
         tr = "Elektrikli redüktör yağı zamanla metal tozu toplar. Haldex süzgeci tıkanınca 4x4 devre dışı kalır ve pompa yanar.",
         ru = "Высокий крутящий момент EV насыщает масло редуктора стружкой; забитая сетка Haldex сжигает электронасос за 50–60 тыс. км.",
         ar = "العزم الفوري في الكهرباء يخلف رايشاً معدنياً، وانسداد مصفاة Haldex يحرق الطرمبة.",
@@ -888,7 +888,7 @@ object AutoCareOilAndAttentionCatalog {
       ),
       criticalChecks = listOf(
         note(
-          az = "1.5T/2.0T GDI benzinlərdə (Chery, Changan, Haval, Geely) mütləq 95 oktan benzin işlədin və yağı 6.000–7.500 km-də dəyişin — 92 benzin detonasiya və şam/katalizator nasazlığı yaradır.",
+          az = "1.5T/2.0T GDI benzinlərdə (Chery, Changan, Haval, Geely) mütləq 95 oktan benzin işlədin və yağı 6.000–7.500 km-də dəyişin — 92 benzin detonasiya və şam/katalizator nasazlığına səbəb olur.",
           tr = "1.5T/2.0T direkt enjeksiyonlu motorlarda kaliteli 95 oktan yakıt ve 7.000 km yağ değişimi buji/katalizörü korur.",
           ru = "В 1.5T/2.0T GDI (Chery/Changan/Geely/Haval) строго 95-й бензин (не 92!), смена свечей каждые 30 тыс. км и масла раз в 6–7 тыс. км.",
           ar = "في محركات التيربو الصينية استخدم بنزين 95 حصراً وغير البواجي كل 30 ألف كم والزيت كل 6–7 آلاف كم.",

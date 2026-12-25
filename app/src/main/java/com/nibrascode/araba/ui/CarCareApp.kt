@@ -77,7 +77,9 @@ import com.nibrascode.araba.ui.inspection.InspectionChecklistScreen
 import com.nibrascode.araba.ui.maintenance.MaintenanceScreen
 import com.nibrascode.araba.ui.obd.ObdLabScreen
 import com.nibrascode.araba.ui.onboarding.OnboardingScreen
+import android.app.Activity
 import com.nibrascode.araba.ui.parking.ParkingScreen
+import com.nibrascode.araba.ui.privacy.PrivacyConsentScreen
 import com.nibrascode.araba.ui.passport.ResalePassportScreen
 import com.nibrascode.araba.ui.reminders.RemindersScreen
 import com.nibrascode.araba.ui.repairs.RepairScreen
@@ -135,13 +137,22 @@ fun CarCareApp(
           themeMode = prefs.themeMode,
           language = prefs.language,
         ) {
-          CarCareNavigationShell(
-            preferences = prefs,
-            hasAnyVehicle = state.hasAnyVehicle,
-            mainViewModel = mainViewModel,
-            launchRoute = launchRoute,
-            launchRouteTrigger = launchRouteTrigger,
-          )
+          val activityContext = LocalContext.current
+          if (!prefs.privacyConsentAccepted) {
+            PrivacyConsentScreen(
+              initialLanguage = prefs.language,
+              onAccept = { mainViewModel.acceptPrivacyConsent() },
+              onDecline = { (activityContext as? Activity)?.finishAffinity() },
+            )
+          } else {
+            CarCareNavigationShell(
+              preferences = prefs,
+              hasAnyVehicle = state.hasAnyVehicle,
+              mainViewModel = mainViewModel,
+              launchRoute = launchRoute,
+              launchRouteTrigger = launchRouteTrigger,
+            )
+          }
         }
       }
     }

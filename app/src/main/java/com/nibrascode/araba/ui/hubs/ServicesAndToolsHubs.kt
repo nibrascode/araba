@@ -257,6 +257,15 @@ fun ToolsHubScreen(
       ) {
         item {
           HubNavigationCard(
+            title = if (strings.navTools == "Alətlər") "Etibarlılıq Atlası (1996–2026)" else "Reliability Atlas (1996–2026)",
+            subtitle = if (strings.navTools == "Alətlər") "108 marka/nəsil: alınacaq və qaçınılmalı illər, riskli aqreqatlar" else "108 vehicle generations: best/avoid years, risky units & buying checks",
+            icon = Icons.Default.MenuBook,
+            testTag = "hub_tools_reliability_atlas_card",
+            onClick = { onOpenAutoCareGuide(6) },
+          )
+        }
+        item {
+          HubNavigationCard(
             title = strings.carModeTitle,
             subtitle = strings.carModeSubtitle,
             icon = Icons.Default.Speed,

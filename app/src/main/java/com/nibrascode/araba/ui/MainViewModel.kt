@@ -88,6 +88,10 @@ class MainViewModel @Inject constructor(
     viewModelScope.launch { preferencesRepository.setDefaultCurrency(currency) }
   }
 
+  fun acceptPrivacyConsent() {
+    viewModelScope.launch { preferencesRepository.setPrivacyConsentAccepted(true) }
+  }
+
   fun setAnalyticsConsent(consent: Boolean) {
     viewModelScope.launch { preferencesRepository.setAnalyticsConsent(consent) }
   }

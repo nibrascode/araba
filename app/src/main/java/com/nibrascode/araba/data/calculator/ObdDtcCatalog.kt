@@ -563,7 +563,7 @@ object ObdDtcCatalog {
         en = "Crankshaft Position Sensor 'A' Circuit",
       ),
       causeSummary = n(
-        az = "Krank sensoru sıradan çıxıb (qızanda sönmə və çətin işəsalma yaradır), naqil qopub və ya reductor dişlisində problem var.",
+        az = "Krank sensoru sıradan çıxıb (qızanda sönmə və çətin işəsalmaya səbəb olur), naqil qopub və ya reductor dişlisində problem var.",
         tr = "Krank sensörü arızalı (sıcakken stop etme / geç çalışma), kablo kopukluğu veya volan okuyucu hatası.",
         ru = "Отказ ДПКВ (глохнет на горячую, не заводится), обрыв жгута или повреждение задающего диска.",
         ar = "تعطل حساس الكرنك (يسبب تطفئة مفاجئة وصعوبة تشغيل) أو تلف أسلاكه.",
@@ -804,7 +804,7 @@ object ObdDtcCatalog {
         en = "Interrupted regens from short urban trips, faulty differential pressure sensor, or cracked DPF substrate.",
       ),
       nextAction = n(
-        az = "Çek işığı qırmızı deyilsə 20–30 dəq sabit 2000–2500 dövr/dəq tras sürüşü ilə regenerasiya şəraiti yaradın, yoxsa servisdə məcburi regenerasiya etdirin.",
+        az = "Çek işığı qırmızı deyilsə 20–30 dəq sabit 2000–2500 dövr/dəq tras sürüşü ilə regenerasiya şəraiti qurun, yoxsa servisdə məcburi regenerasiya etdirin.",
         tr = "Kritik kırmızı ikaz yoksa 20–30 dk 2000–2500 devir sabit otoyol sürüşü yapın veya serviste rejenerasyon uygulatın.",
         ru = "Если нет красной ошибки — проедьте 25 мин по трассе на 2200+ об/мин или запустите сервисную регенерацию.",
         ar = "قُد السيارة على طريق سريع بسرعة ثابتة لمدة 25 دقيقة لإتمام التنظيف أو نفّذ تنظيفاً بالورشة.",

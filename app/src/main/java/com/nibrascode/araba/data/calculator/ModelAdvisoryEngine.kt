@@ -720,7 +720,7 @@ object ModelAdvisoryEngine {
         )
         checks += tr(
           lang,
-          az = "2–3 həftədən bir 20–30 dəq stabil magistral sürüşü ilə DPF regenerasiyasına imkan yaradın; yalnız Low-SAPS (ACEA C3) yağ istifadə edin.",
+          az = "2–3 həftədən bir 20–30 dəq stabil magistral sürüşü ilə DPF regenerasiyasına imkan verin; yalnız Low-SAPS (ACEA C3) yağ istifadə edin.",
           tr = "Ayda birkaç kez 20–30 dakika otoyolda sürerek DPF rejenerasyonunu tamamlayın ve DPF uyumlu (ACEA C3) yağ kullanın.",
           ru = "Периодически выезжайте на трассу для прожига DPF и заливайте только малозольное масло (ACEA C3/C4).",
           ar = "قد السيارة على الطريق السريع 20–30 دقيقة دورياً لتفعيل تنظيف DPF واستخدم زيت Low-SAPS المناسب.",

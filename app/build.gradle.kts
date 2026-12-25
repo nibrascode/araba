@@ -51,8 +51,8 @@ android {
     applicationId = "com.nibrascode.araba"
     minSdk = 26
     targetSdk = 36
-    versionCode = 1000000
-    versionName = "1.0.0"
+    versionCode = 1000100
+    versionName = "1.1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

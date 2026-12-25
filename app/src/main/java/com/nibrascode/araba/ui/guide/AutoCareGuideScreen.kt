@@ -88,6 +88,8 @@ import com.nibrascode.araba.data.calculator.SymptomDiagnosisEntry
 import com.nibrascode.araba.data.calculator.SymptomUrgency
 import com.nibrascode.araba.data.calculator.VisualAtlasCategory
 import com.nibrascode.araba.data.calculator.VisualDiagnosticsAtlasCatalog
+import com.nibrascode.araba.data.catalog.AtlasRiskLevel
+import com.nibrascode.araba.data.catalog.ModelReliabilityAtlas
 import com.nibrascode.araba.data.catalog.RoadsideCatalog
 import com.nibrascode.araba.ui.theme.MonoFontFamily
 import com.nibrascode.araba.ui.theme.semanticColors
@@ -107,7 +109,9 @@ fun AutoCareGuideScreen(
   val strings = LocalAppStrings.current
   val lang = preferences.language
 
-  var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 5)) }
+  var selectedTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 6)) }
+  var selectedReliabilityRegion by rememberSaveable { mutableStateOf<String?>(null) }
+  var selectedReliabilityRisk by rememberSaveable { mutableStateOf<AtlasRiskLevel?>(null) }
   var searchQuery by rememberSaveable { mutableStateOf("") }
   var selectedSymptomCat by rememberSaveable { mutableStateOf(SymptomCategory.ALL) }
   var selectedAtlasCat by rememberSaveable { mutableStateOf(VisualAtlasCategory.ALL) }
@@ -123,6 +127,17 @@ fun AutoCareGuideScreen(
   val oemEntries = remember { OemPartsCatalog.allEntries() }
 
   val q = searchQuery.trim().lowercase()
+
+  val reliabilityYearHint = remember(searchQuery, uiState.selectedVehicle) {
+    ModelReliabilityAtlas.extractYearFromQuery(searchQuery) ?: uiState.selectedVehicle?.modelYear
+  }
+  val filteredReliability = remember(searchQuery, selectedReliabilityRegion, selectedReliabilityRisk) {
+    ModelReliabilityAtlas.search(
+      query = searchQuery,
+      region = selectedReliabilityRegion,
+      risk = selectedReliabilityRisk,
+    )
+  }
 
   val filteredOem = remember(oemEntries, q) {
     if (q.isBlank()) oemEntries
@@ -251,6 +266,12 @@ fun AutoCareGuideScreen(
             text = { Text(strings.guideTabOemParts, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             modifier = Modifier.testTag("guide_tab_oem_parts"),
           )
+          Tab(
+            selected = selectedTab == 6,
+            onClick = { selectedTab = 6 },
+            text = { Text(reliabilityAtlasTabTitle(lang), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.testTag("guide_tab_reliability_atlas"),
+          )
         }
 
         OutlinedTextField(
@@ -320,6 +341,17 @@ fun AutoCareGuideScreen(
               )
             }
           }
+        }
+
+        if (selectedTab == 6) {
+          ReliabilityAtlasFilterBar(
+            selectedRegion = selectedReliabilityRegion,
+            onSelectRegion = { selectedReliabilityRegion = it },
+            selectedRisk = selectedReliabilityRisk,
+            onSelectRisk = { selectedReliabilityRisk = it },
+            resultCount = filteredReliability.size,
+            lang = lang,
+          )
         }
 
         LazyColumn(
@@ -442,6 +474,18 @@ fun AutoCareGuideScreen(
                   entry = entry,
                   lang = preferences.language,
                   strings = strings,
+                )
+              }
+            }
+            6 -> {
+              items(
+                items = filteredReliability,
+                key = { "${it.make}_${it.model}_${it.generation}_${it.years.first}" },
+              ) { entry ->
+                ReliabilityAtlasEntryCard(
+                  entry = entry,
+                  highlightYear = reliabilityYearHint,
+                  lang = lang,
                 )
               }
             }

@@ -467,8 +467,8 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.bodyMedium,
               )
               Text(
-                text = preferences.btCarDeviceName?.takeIf { it.isNotBlank() }
-                  ?: preferences.btCarDeviceAddress?.takeIf { it.isNotBlank() }
+                text = preferences.btCarDeviceName.takeIf { it.isNotBlank() }
+                  ?: preferences.btCarDeviceAddress.takeIf { it.isNotBlank() }
                   ?: strings.btTriggerNoDeviceSelected,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
